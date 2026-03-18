@@ -1,0 +1,232 @@
+/**
+ * FAQ Block — Frontend + Editor shared styles.
+ *
+ * Self-contained accordion that does not rely on Bootstrap.
+ * Mirrors the visual design of faq-section-elementor-widget.
+ *
+ * @package FAQ_Gutenberg_Block
+ */
+
+/* =====================================================================
+   Wrapper
+   ===================================================================== */
+
+.faq-block-wrapper {
+	border-top: 1px solid rgba( 0, 0, 0, 0.1 );
+
+	@media ( prefers-color-scheme: dark ) {
+		border-top-color: rgba( 255, 255, 255, 0.1 );
+	}
+}
+
+/* =====================================================================
+   Heading & Intro
+   ===================================================================== */
+
+.faq-section-heading {
+	margin-top: 0;
+	margin-bottom: 1.5rem;
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1.2;
+	color: currentColor;
+}
+
+.faq-section-intro {
+	margin-bottom: 2rem;
+	color: currentColor;
+	opacity: 0.85;
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+/* =====================================================================
+   Accordion
+   ===================================================================== */
+
+.faq-accordion {
+	border: 1px solid rgba( 0, 0, 0, 0.12 );
+	border-radius: 0.5rem;
+	overflow: hidden;
+
+	@media ( prefers-color-scheme: dark ) {
+		border-color: rgba( 255, 255, 255, 0.12 );
+	}
+}
+
+.faq-accordion-item {
+	border-bottom: 1px solid rgba( 0, 0, 0, 0.12 );
+
+	&:last-child {
+		border-bottom: none;
+	}
+
+	@media ( prefers-color-scheme: dark ) {
+		border-bottom-color: rgba( 255, 255, 255, 0.12 );
+	}
+}
+
+.faq-accordion-header {
+	margin: 0;
+	padding: 0;
+}
+
+/* ── Button ─────────────────────────────────────────────────────────── */
+
+.faq-accordion-button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	padding: 1.25rem 1.5rem;
+	background: transparent;
+	border: none;
+	text-align: left;
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: currentColor;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+
+	&:hover {
+		background-color: rgba( 0, 0, 0, 0.035 );
+
+		@media ( prefers-color-scheme: dark ) {
+			background-color: rgba( 255, 255, 255, 0.05 );
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
+
+	/* Chevron icon via inline SVG */
+	&::after {
+		content: "";
+		display: block;
+		flex-shrink: 0;
+		width: 1.1em;
+		height: 1.1em;
+		/* chevron-down */
+		background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23555' fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E" );
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+		transition: transform 0.2s ease;
+	}
+
+	&[aria-expanded="true"]::after {
+		transform: rotate( -180deg );
+	}
+}
+
+/* ── Panel ──────────────────────────────────────────────────────────── */
+
+.faq-accordion-panel {
+	padding: 0 1.5rem 1.25rem;
+
+	/* JS toggles [hidden]; CSS fallback ensures correct display. */
+	&[hidden] {
+		display: none;
+	}
+
+	p:first-child {
+		margin-top: 0;
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+
+	a {
+		color: var( --wp--preset--color--primary, var( --bs-primary, #6f42c1 ) );
+		text-decoration: underline;
+
+		&:hover {
+			opacity: 0.8;
+		}
+	}
+
+	ul,
+	ol {
+		padding-left: 1.5rem;
+	}
+}
+
+/* =====================================================================
+   Empty state
+   ===================================================================== */
+
+.faq-block-empty .faq-block-empty-message {
+	padding: 2rem;
+	border: 2px dashed rgba( 0, 0, 0, 0.2 );
+	border-radius: 0.5rem;
+	text-align: center;
+	color: currentColor;
+	opacity: 0.6;
+	font-style: italic;
+
+	@media ( prefers-color-scheme: dark ) {
+		border-color: rgba( 255, 255, 255, 0.2 );
+	}
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+
+@media ( max-width: 768px ) {
+	.faq-section-heading {
+		font-size: 1.75rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.faq-accordion-button {
+		padding: 1rem 1.25rem;
+		font-size: 0.95rem;
+	}
+
+	.faq-accordion-panel {
+		padding: 0 1.25rem 1rem;
+		font-size: 0.95rem;
+	}
+}
+
+@media ( max-width: 480px ) {
+	.faq-section-heading {
+		font-size: 1.5rem;
+	}
+
+	.faq-accordion-button {
+		font-size: 0.9rem;
+	}
+}
+
+/* =====================================================================
+   Print
+   ===================================================================== */
+
+@media print {
+	.faq-block-wrapper {
+		border-top: 1px solid #000;
+	}
+
+	.faq-accordion-item {
+		border: 1px solid #000;
+		page-break-inside: avoid;
+	}
+
+	/* Show all panels in print. */
+	.faq-accordion-panel[hidden] {
+		display: block !important;
+	}
+
+	.faq-accordion-button::after {
+		display: none;
+	}
+}

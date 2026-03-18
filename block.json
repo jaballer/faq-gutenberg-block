@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blackthorn/faq-section",
+	"version": "1.0.0",
+	"title": "FAQ Section",
+	"category": "widgets",
+	"icon": "editor-help",
+	"description": "Display FAQs from the FAQ CPT with an accessible accordion and FAQPage structured data schema.",
+	"keywords": [ "faq", "accordion", "schema", "structured data" ],
+	"textdomain": "faq-gutenberg-block",
+	"editorScript": "file:./build/index.js",
+	"editorStyle": "file:./build/index.css",
+	"style": "file:./build/style-index.css",
+	"attributes": {
+		"sectionHeading": {
+			"type": "string",
+			"default": "Frequently Asked Questions"
+		},
+		"headingTag": {
+			"type": "string",
+			"default": "h2"
+		},
+		"introText": {
+			"type": "string",
+			"default": ""
+		},
+		"filterMode": {
+			"type": "string",
+			"default": "latest"
+		},
+		"selectedFaqIds": {
+			"type": "array",
+			"items": { "type": "number" },
+			"default": []
+		},
+		"taxonomyTermIds": {
+			"type": "array",
+			"items": { "type": "number" },
+			"default": []
+		},
+		"postsPerPage": {
+			"type": "number",
+			"default": 10
+		},
+		"orderby": {
+			"type": "string",
+			"default": "date"
+		},
+		"order": {
+			"type": "string",
+			"default": "DESC"
+		},
+		"contentSource": {
+			"type": "string",
+			"default": "content"
+		},
+		"initiallyOpen": {
+			"type": "string",
+			"default": "none"
+		},
+		"allowMultiple": {
+			"type": "boolean",
+			"default": false
+		},
+		"schemaType": {
+			"type": "string",
+			"default": "faqpage"
+		},
+		"hideIfEmpty": {
+			"type": "boolean",
+			"default": false
+		},
+		"anchorId": {
+			"type": "string",
+			"default": "faqs"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	}
+}

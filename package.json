@@ -1,0 +1,15 @@
+{
+	"name": "faq-gutenberg-block",
+	"version": "1.0.0",
+	"description": "FAQ Section Gutenberg block with FAQPage structured data schema.",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js",
+		"lint:style": "wp-scripts lint-style"
+	},
+	"devDependencies": {
+		"@wordpress/icons": "^11.8.0",
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

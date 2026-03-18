@@ -1,0 +1,30 @@
+/**
+ * FAQ Block — Additional Styles
+ *
+ * Use this file for custom styling overrides without needing a build step.
+ * These styles are loaded on every page where the FAQ block appears.
+ *
+ * Core block styles live in src/style.scss (compiled to build/style-index.css).
+ *
+ * @package FAQ_Gutenberg_Block
+ */
+.faq-accordion-item {
+    background-color: #f5f5f5;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+.faq-accordion-button:after {
+    border: solid thin #c9c9c9;
+    background-color: #f3f6ff;
+    border-radius: 100%;
+    padding: 10px;
+    height: 2rem;
+    width: 2rem;
+    background-size: 1rem;
+    background-position: center;
+}
+.faq-accordion-item.is-open .faq-accordion-button:after {
+    background-color: #7360ff;
+    /*color: #ffffff;*/
+    background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff' fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E" );
+}
