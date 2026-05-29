@@ -67,10 +67,10 @@ function faq_gutenberg_block_register() {
 		$asset['version']
 	);
 
-	// Additional styles (assets/css/style.css) — loaded after compiled styles so they can override.
+	// Additional styles — loaded after compiled styles so they can override.
 	wp_register_style(
 		'faq-gutenberg-block-custom',
-		FAQ_GUTENBERG_BLOCK_URL . 'assets/css/style.css',
+		FAQ_GUTENBERG_BLOCK_URL . 'assets/css/style.min.css',
 		array(),
 		FAQ_GUTENBERG_BLOCK_VERSION
 	);
