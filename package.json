@@ -10,6 +10,6 @@
 	},
 	"devDependencies": {
 		"@wordpress/icons": "^11.8.0",
-		"@wordpress/scripts": "^30.0.0"
+		"@wordpress/scripts": "^33.0.0"
 	}
 }
